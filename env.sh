@@ -6,3 +6,4 @@ export PATH=$PATH:$HADOOP_HOME/bin:$HADOOP_HOME/sbin:$SPARK_HOME/bin:$FLINK_HOME
 export HDFS_NAMENODE_USER=root
 export HDFS_DATANODE_USER=root
 export HDFS_SECONDARYNAMENODE_USER=root
+export HADOOP_CONF_DIR=/opt/hadoop-3.4.0/etc/hadoop
