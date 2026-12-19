@@ -1,0 +1,5 @@
+amount_status,row_count,pct_of_rows,non_null_amount,null_amount,null_sector,null_lead_investor,null_company_age
+verified,3954,79.08,3954,0,25,712,0
+not_disclosed,837,16.74,0,837,12,248,0
+failed_check,137,2.74,0,137,1,26,0
+unchecked,72,1.44,72,0,1,17,0

@@ -1,0 +1,3 @@
+round_bucket,round_count,pct_of_disclosed_rounds,total_funding_usd,pct_of_total_funding
+>= $100M (Mega),248,6.16,53553000000,57.96
+< $100M,3778,93.84,38835800190,42.04

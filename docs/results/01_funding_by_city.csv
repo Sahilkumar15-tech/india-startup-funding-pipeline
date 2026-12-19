@@ -1,0 +1,21 @@
+city,state,zone,total_rounds,disclosed_rounds,total_funding_usd,avg_funding_usd
+Bengaluru,Karnataka,South,1473,1218,27773719300,2.280272521E7
+Mumbai,Maharashtra,West,908,731,19267410100,2.635760616E7
+Gurugram,Haryana,North,642,517,14651710000,2.83398646E7
+New Delhi,Delhi,North,688,555,12246388100,2.206556414E7
+Noida,Uttar Pradesh,North,148,107,3559843000,3.326956075E7
+Pune,Maharashtra,West,216,174,3401616800,1.954952184E7
+Hyderabad,Telangana,South,200,158,2549966500,1.613902848E7
+Jaipur,Rajasthan,North,81,64,2131659000,3.330717188E7
+Chennai,Tamil Nadu,South,170,135,1329424000,9847585.19
+Ahmedabad,Gujarat,West,103,83,1143211480,1.377363229E7
+Patna,Bihar,East,12,10,633560000,6.3356E7
+Panaji,Goa,West,9,6,614225000,1.0237083333E8
+Haridwar,Uttarakhand,North,3,2,530000000,2.65E8
+Bhubaneswar,Odisha,East,14,14,353830000,2.527357143E7
+Unknown,Unknown,Unknown,25,19,352114000,1.853231579E7
+Kolkata,West Bengal,East,57,41,250768810,6116312.44
+Thane,Maharashtra,West,10,8,159266000,1.990825E7
+Kochi,Kerala,South,16,14,144850000,1.034642857E7
+New York,International,International,2,2,121000000,6.05E7
+Surat,Gujarat,West,26,22,107519000,4887227.27
