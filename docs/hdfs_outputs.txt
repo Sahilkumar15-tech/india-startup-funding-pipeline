@@ -1,0 +1,52 @@
+== hdfs dfs -ls ==
+Found 1 items
+-rw-r--r--   1 root supergroup    2452235 2026-12-18 14:58 /startup/raw/india_startup_funding_sample.csv
+
+== hdfs dfs -du -h ==
+2.3 M  2.3 M  /startup/raw/india_startup_funding_sample.csv
+
+== hdfs fsck ==
+FSCK started by root (auth:SIMPLE) from /127.0.0.1 for path /startup/raw/india_startup_funding_sample.csv at Fri Dec 18 14:58:57 IST 2026
+
+/startup/raw/india_startup_funding_sample.csv 2452235 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-262592015-127.0.1.1-1797585039981:blk_1073741825_1001 len=2452235 Live_repl=1  [DatanodeInfoWithStorage[127.0.0.1:9866,DS-2b376f58-fc3a-4842-8bff-3dd893e5a894,DISK]]
+
+
+Status: HEALTHY
+ Number of data-nodes:	1
+ Number of racks:		1
+ Total dirs:			0
+ Total symlinks:		0
+
+Replicated Blocks:
+ Total size:	2452235 B
+ Total files:	1
+ Total blocks (validated):	1 (avg. block size 2452235 B)
+ Minimally replicated blocks:	1 (100.0 %)
+ Over-replicated blocks:	0 (0.0 %)
+ Under-replicated blocks:	0 (0.0 %)
+ Mis-replicated blocks:		0 (0.0 %)
+ Default replication factor:	1
+ Average block replication:	1.0
+ Missing blocks:		0
+ Corrupt blocks:		0
+ Missing replicas:		0 (0.0 %)
+ Blocks queued for replication:	0
+
+Erasure Coded Block Groups:
+ Total size:	0 B
+ Total files:	0
+ Total block groups (validated):	0
+ Minimally erasure-coded block groups:	0
+ Over-erasure-coded block groups:	0
+ Under-erasure-coded block groups:	0
+ Unsatisfactory placement block groups:	0
+ Average block group size:	0.0
+ Missing block groups:		0
+ Corrupt block groups:		0
+ Missing internal blocks:	0
+ Blocks queued for replication:	0
+FSCK ended at Fri Dec 18 14:58:57 IST 2026 in 3 milliseconds
+
+
+The filesystem under path '/startup/raw/india_startup_funding_sample.csv' is HEALTHY
