@@ -1,0 +1,18 @@
+[
+  {
+    "engine": "pandas",
+    "dataset": "Real (5,000 rows)",
+    "rows": 5000,
+    "read_sec": 0.0074,
+    "agg_sec": 0.0159,
+    "total_sec": 0.0232
+  },
+  {
+    "engine": "pandas",
+    "dataset": "SYNTHETIC (3,000,000 rows)",
+    "rows": 3000000,
+    "read_sec": 1.1954,
+    "agg_sec": 1.5736,
+    "total_sec": 2.7689
+  }
+]

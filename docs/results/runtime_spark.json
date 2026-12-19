@@ -1,0 +1,20 @@
+[
+  {
+    "engine": "pyspark",
+    "dataset": "Real (5,000 rows)",
+    "rows": 5000,
+    "spark_session_startup_sec": 1.6295,
+    "read_sec": 8.217,
+    "agg_sec": 3.0186,
+    "total_sec": 11.2356
+  },
+  {
+    "engine": "pyspark",
+    "dataset": "SYNTHETIC (3,000,000 rows)",
+    "rows": 3000000,
+    "spark_session_startup_sec": 1.6295,
+    "read_sec": 8.3744,
+    "agg_sec": 4.6645,
+    "total_sec": 13.0389
+  }
+]
