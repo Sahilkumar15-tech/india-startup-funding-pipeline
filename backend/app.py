@@ -5,17 +5,22 @@ from typing import Any, Dict, Tuple
 import joblib
 import pandas as pd
 from flask import Flask, jsonify, request, send_from_directory
+from werkzeug.exceptions import HTTPException
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 FRONTEND_DIR = os.path.join(ROOT, "frontend")
-DATA_PATH = os.path.join(ROOT, "data", "processed", "startups_clean.csv")
+APP_DATA_PATH = os.path.join(ROOT, "data", "app", "startups_clean.csv")
+FALLBACK_DATA_PATH = os.path.join(ROOT, "data", "processed", "startups_clean.csv")
+DATA_PATH = APP_DATA_PATH if os.path.exists(APP_DATA_PATH) else FALLBACK_DATA_PATH
+
 MODEL_PATH = os.path.join(ROOT, "model", "model.joblib")
 METRICS_PATH = os.path.join(ROOT, "model", "metrics.json")
 FEATURES_PATH = os.path.join(ROOT, "model", "feature_columns.json")
 
 app = Flask(__name__, static_folder=FRONTEND_DIR, static_url_path="")
+app.config["MAX_CONTENT_LENGTH"] = 16 * 1024  # 16 KB request body limit
 
-# Load model artifacts and clean dataset safely at startup
+# Load model artifacts and clean dataset ONCE at startup
 if os.path.exists(MODEL_PATH):
     model = joblib.load(MODEL_PATH)
 else:
@@ -70,8 +75,8 @@ def compute_dashboard_data() -> dict:
     """Aggregate dashboard charts directly from the real cleaned CSV (disclosed amounts only for $ sums)."""
     if not os.path.exists(DATA_PATH):
         print(
-            f"WARNING: Cleaned dataset not found at {DATA_PATH}. "
-            "Run spark_pipeline/01_clean_transform.py (and then python ml/train_model.py) to populate dashboard data."
+            f"WARNING: Cleaned dataset not found at {APP_DATA_PATH} or {FALLBACK_DATA_PATH}. "
+            "Run spark_pipeline/01_clean_transform.py (and copy to data/app/) to populate dashboard data."
         )
         return {
             "summary": {
@@ -179,6 +184,30 @@ def compute_dashboard_data() -> dict:
 DASHBOARD_CACHE = compute_dashboard_data()
 
 
+@app.after_request
+def add_security_headers(response):
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+    return response
+
+
+@app.errorhandler(413)
+def handle_payload_too_large(_err):
+    return jsonify({"error": "Request body exceeds maximum allowed size (16 KB)."}), 413
+
+
+@app.errorhandler(HTTPException)
+def handle_http_exception(err):
+    return jsonify({"error": err.description}), err.code
+
+
+@app.errorhandler(Exception)
+def handle_unexpected_error(err):
+    app.logger.exception("Unhandled error: %s", err)
+    return jsonify({"error": "Internal server error."}), 500
+
+
 def parse_predict_payload(payload: Any) -> Tuple[Dict[str, Any], str]:
     """Validate and coerce prediction JSON payload; return (row_dict, error_message)."""
     if not isinstance(payload, dict) or len(payload) == 0:
@@ -224,6 +253,11 @@ def parse_predict_payload(payload: Any) -> Tuple[Dict[str, Any], str]:
 @app.route("/")
 def index():
     return send_from_directory(FRONTEND_DIR, "index.html")
+
+
+@app.route("/healthz", methods=["GET"])
+def healthz():
+    return jsonify({"status": "ok", "model_loaded": model is not None}), 200
 
 
 @app.route("/api/metadata", methods=["GET"])
@@ -289,4 +323,4 @@ def api_predict():
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", "5000"))
-    app.run(host="127.0.0.1", port=port, debug=False)
+    app.run(host="0.0.0.0", port=port, debug=False)

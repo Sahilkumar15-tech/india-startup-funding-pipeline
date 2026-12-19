@@ -232,7 +232,13 @@
 
     <footer>
       <div id="footerModel">Loading model evaluation metrics...</div>
-      <div id="footerCredit">Dataset: Fliar Research, "Indian Startup Funding Rounds 2015-2026" (CC BY-NC 4.0)</div>
+      <div id="footerCredit">
+        Non-commercial portfolio project &bull; Dataset:
+        <a href="https://zenodo.org/records/23431359" target="_blank" rel="noopener noreferrer" style="color: #93c5fd;">
+          Fliar Research, "Indian Startup Funding Rounds 2015-2026"
+        </a>
+        (CC BY-NC 4.0) &bull; Free tier: first load may take ~30 s
+      </div>
     </footer>
   </div>
 
@@ -282,7 +288,6 @@
       document.getElementById("footerModel").textContent =
         `Model: ${m.chosen_model} | Untouched 2025-2026 Test (N=${m.test_rows}) Accuracy: ${(m.test_accuracy * 100).toFixed(2)}% ` +
         `(Balanced Acc: ${(m.test_balanced_accuracy * 100).toFixed(2)}%, Macro-F1: ${m.test_macro_f1.toFixed(3)}, Majority Baseline Acc: ${(m.baseline_accuracy * 100).toFixed(2)}%)`;
-      document.getElementById("footerCredit").textContent = `Dataset: ${meta.dataset_credit}`;
     }
 
     async function loadDashboard() {
