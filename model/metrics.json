@@ -1,0 +1,448 @@
+{
+  "dataset": {
+    "total_rows": 5000,
+    "disclosed_amount_rows": 4026,
+    "undisclosed_amount_rows": 974,
+    "source": "Fliar Research Indian Startup Funding Rounds 2015-2026 (36% sample, CC BY-NC 4.0)"
+  },
+  "task_a": {
+    "task": "Task A (Main): Predict funding_tier without amount_usd, log_amount, or news_mentions",
+    "chosen_model": "Tuned GradientBoosting",
+    "best_cv_macro_f1_train_groupkfold": 0.5017,
+    "best_params": {
+      "clf__n_estimators": 200,
+      "clf__min_samples_leaf": 5,
+      "clf__max_depth": 3,
+      "clf__learning_rate": 0.05
+    },
+    "splits": {
+      "train_years": "<=2023",
+      "train_rows": 3117,
+      "val_years": "2024",
+      "val_rows": 455,
+      "test_years": "2025-2026",
+      "test_rows": 454,
+      "test_unseen_companies_rows": 158
+    },
+    "validation_2024_comparison": {
+      "MajorityBaseline": {
+        "accuracy": 0.4066,
+        "balanced_accuracy": 0.25,
+        "macro_f1": 0.1445
+      },
+      "LogisticRegression": {
+        "accuracy": 0.5165,
+        "balanced_accuracy": 0.5747,
+        "macro_f1": 0.502
+      },
+      "RandomForest": {
+        "accuracy": 0.4901,
+        "balanced_accuracy": 0.5681,
+        "macro_f1": 0.4763
+      },
+      "GradientBoosting": {
+        "accuracy": 0.5538,
+        "balanced_accuracy": 0.6038,
+        "macro_f1": 0.5328
+      },
+      "XGBoost": {
+        "accuracy": 0.5538,
+        "balanced_accuracy": 0.5949,
+        "macro_f1": 0.5323
+      },
+      "LightGBM": {
+        "accuracy": 0.5516,
+        "balanced_accuracy": 0.5204,
+        "macro_f1": 0.5033
+      }
+    },
+    "tuned_validation_2024": {
+      "accuracy": 0.5604,
+      "balanced_accuracy": 0.6079,
+      "macro_f1": 0.5391
+    },
+    "test_2025_2026_baseline": {
+      "accuracy": 0.4361,
+      "balanced_accuracy": 0.25,
+      "macro_f1": 0.1518,
+      "weighted_f1": 0.2649,
+      "per_class": {
+        "<1M": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 58
+        },
+        "1-10M": {
+          "precision": 0.4361,
+          "recall": 1.0,
+          "f1": 0.6074,
+          "support": 198
+        },
+        "10-100M": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 172
+        },
+        ">=100M": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 26
+        }
+      },
+      "confusion_matrix": [
+        [
+          0,
+          58,
+          0,
+          0
+        ],
+        [
+          0,
+          198,
+          0,
+          0
+        ],
+        [
+          0,
+          172,
+          0,
+          0
+        ],
+        [
+          0,
+          26,
+          0,
+          0
+        ]
+      ]
+    },
+    "test_2025_2026_model": {
+      "accuracy": 0.5088,
+      "balanced_accuracy": 0.549,
+      "macro_f1": 0.4608,
+      "weighted_f1": 0.5192,
+      "per_class": {
+        "<1M": {
+          "precision": 0.4021,
+          "recall": 0.6724,
+          "f1": 0.5032,
+          "support": 58
+        },
+        "1-10M": {
+          "precision": 0.7647,
+          "recall": 0.3283,
+          "f1": 0.4594,
+          "support": 198
+        },
+        "10-100M": {
+          "precision": 0.6141,
+          "recall": 0.657,
+          "f1": 0.6348,
+          "support": 172
+        },
+        ">=100M": {
+          "precision": 0.1591,
+          "recall": 0.5385,
+          "f1": 0.2456,
+          "support": 26
+        }
+      },
+      "confusion_matrix": [
+        [
+          39,
+          5,
+          7,
+          7
+        ],
+        [
+          49,
+          65,
+          53,
+          31
+        ],
+        [
+          8,
+          15,
+          113,
+          36
+        ],
+        [
+          1,
+          0,
+          11,
+          14
+        ]
+      ]
+    },
+    "test_2025_2026_unseen_companies_only": {
+      "accuracy": 0.5,
+      "balanced_accuracy": 0.5026,
+      "macro_f1": 0.4382,
+      "weighted_f1": 0.4932,
+      "per_class": {
+        "<1M": {
+          "precision": 0.5,
+          "recall": 0.7561,
+          "f1": 0.6019,
+          "support": 41
+        },
+        "1-10M": {
+          "precision": 0.7,
+          "recall": 0.2958,
+          "f1": 0.4158,
+          "support": 71
+        },
+        "10-100M": {
+          "precision": 0.5208,
+          "recall": 0.625,
+          "f1": 0.5682,
+          "support": 40
+        },
+        ">=100M": {
+          "precision": 0.1111,
+          "recall": 0.3333,
+          "f1": 0.1667,
+          "support": 6
+        }
+      },
+      "confusion_matrix": [
+        [
+          31,
+          3,
+          5,
+          2
+        ],
+        [
+          30,
+          21,
+          14,
+          6
+        ],
+        [
+          1,
+          6,
+          25,
+          8
+        ],
+        [
+          0,
+          0,
+          4,
+          2
+        ]
+      ]
+    },
+    "group_shuffle_split_comparison": {
+      "train_rows": 3217,
+      "test_rows": 809,
+      "company_overlap": 0,
+      "metrics": {
+        "accuracy": 0.5266,
+        "balanced_accuracy": 0.5262,
+        "macro_f1": 0.4706,
+        "weighted_f1": 0.5295,
+        "per_class": {
+          "<1M": {
+            "precision": 0.4963,
+            "recall": 0.7528,
+            "f1": 0.5982,
+            "support": 178
+          },
+          "1-10M": {
+            "precision": 0.6583,
+            "recall": 0.4202,
+            "f1": 0.513,
+            "support": 376
+          },
+          "10-100M": {
+            "precision": 0.5446,
+            "recall": 0.5446,
+            "f1": 0.5446,
+            "support": 224
+          },
+          ">=100M": {
+            "precision": 0.16,
+            "recall": 0.3871,
+            "f1": 0.2264,
+            "support": 31
+          }
+        },
+        "confusion_matrix": [
+          [
+            134,
+            37,
+            5,
+            2
+          ],
+          [
+            114,
+            158,
+            80,
+            24
+          ],
+          [
+            20,
+            45,
+            122,
+            37
+          ],
+          [
+            2,
+            0,
+            17,
+            12
+          ]
+        ]
+      }
+    },
+    "permutation_importance_macro_f1": {
+      "stage_group": 0.12129,
+      "stage": 0.08709,
+      "sector": 0.02413,
+      "lead_investor_group": 0.00906,
+      "company_age": 0.00649,
+      "founded_year": 0.00588,
+      "city": 0.00521,
+      "year": 0.0,
+      "investor_count": -0.00079,
+      "quarter": -0.00169,
+      "zone": -0.00196
+    }
+  },
+  "task_b": {
+    "task": "Task B (Secondary): Predict stage_group (Early/Growth/Late/Debt) WITH log_amount as input (raw stage and news_mentions excluded)",
+    "note": "Excludes stage_group == 'Unknown' and news_mentions; uses log_amount as an explicit input feature.",
+    "chosen_model": "RandomForest",
+    "splits": {
+      "train_rows": 2189,
+      "val_rows": 321,
+      "test_rows": 311
+    },
+    "test_2025_2026_baseline": {
+      "accuracy": 0.3923,
+      "balanced_accuracy": 0.25,
+      "macro_f1": 0.1409,
+      "weighted_f1": 0.2211,
+      "per_class": {
+        "Early": {
+          "precision": 0.3923,
+          "recall": 1.0,
+          "f1": 0.5635,
+          "support": 122
+        },
+        "Growth": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 118
+        },
+        "Late": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 38
+        },
+        "Debt": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 33
+        }
+      },
+      "confusion_matrix": [
+        [
+          122,
+          0,
+          0,
+          0
+        ],
+        [
+          118,
+          0,
+          0,
+          0
+        ],
+        [
+          38,
+          0,
+          0,
+          0
+        ],
+        [
+          33,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "test_2025_2026_model": {
+      "accuracy": 0.6559,
+      "balanced_accuracy": 0.5983,
+      "macro_f1": 0.5835,
+      "weighted_f1": 0.6602,
+      "per_class": {
+        "Early": {
+          "precision": 0.8065,
+          "recall": 0.8197,
+          "f1": 0.813,
+          "support": 122
+        },
+        "Growth": {
+          "precision": 0.69,
+          "recall": 0.5847,
+          "f1": 0.633,
+          "support": 118
+        },
+        "Late": {
+          "precision": 0.3913,
+          "recall": 0.4737,
+          "f1": 0.4286,
+          "support": 38
+        },
+        "Debt": {
+          "precision": 0.4146,
+          "recall": 0.5152,
+          "f1": 0.4595,
+          "support": 33
+        }
+      },
+      "confusion_matrix": [
+        [
+          100,
+          13,
+          0,
+          9
+        ],
+        [
+          17,
+          69,
+          21,
+          11
+        ],
+        [
+          3,
+          13,
+          18,
+          4
+        ],
+        [
+          4,
+          5,
+          7,
+          17
+        ]
+      ]
+    }
+  },
+  "limitations": [
+    "5,000-row 36% sample of 13,713 rounds (not full universe).",
+    "News-derived dataset: media coverage bias toward larger/urban rounds.",
+    "Sector labels come from an upstream automated classifier and contain noise.",
+    "974 of 5,000 rounds (19.5%) lack disclosed amount_usd and are excluded from supervised training.",
+    "2025-2026 test split has 454 disclosed rounds (2026 covers Jan-Jun only), with only 26 mega-rounds (>=100M)."
+  ]
+}
