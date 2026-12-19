@@ -1,0 +1,14 @@
+=== Cleaning & Transform Log ===
+Step 1 - Raw rows read from HDFS: 5000
+Step 1 - Distinct round_id count: 5000
+Step 1 - Non-null amount_usd count: 4026
+Step 1 - Null amount_usd count: 974
+Step 2 - After text trim/initcap normalization: 5000 rows
+Step 3 - Distinct cleaned cities: 105
+Step 3 - Unmatched cities after lookup join: 0 []
+Step 4 - Derived month, quarter, has_amount, log_amount, company_age (invalid age <0 or >60 nulled out: 0)
+Step 5 - Top 30 lead investors identified; remaining/missing grouped as 'Other'
+Step 6 - stage_group counts: Early=1685, Unknown=1656, Growth=1074, Debt=320, Late=265
+Step 7 - Dropped ['city_raw', 'news_source', 'news_url', 'news_excerpt', 'fliar_profile_url', 'company_domain'] (kept news_mentions for ML). Final row count: 5000
+Step 8a - Wrote partitioned Parquet to hdfs://localhost:9000/startup/clean (partitionBy year)
+Step 8b - Wrote single clean CSV to /mnt/d/Startup-growth/data/processed/startups_clean.csv
