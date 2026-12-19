@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Indian Startup Funding Analytics &amp; ML Predictor</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --card: #121c2f;
+      --border: #23324d;
+      --text: #e6edf7;
+      --muted: #93a4bf;
+      --accent: #3b82f6;
+      --accent2: #10b981;
+      --warn: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container { max-width: 1240px; margin: 0 auto; padding: 24px 18px 40px; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 22px;
+    }
+    h1 { margin: 0; font-size: 1.6rem; }
+    .subtitle { color: var(--muted); font-size: 0.92rem; margin-top: 4px; }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .kpi-label { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 1.45rem; font-weight: 700; margin-top: 4px; }
+    .main-grid {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 960px) { .main-grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .card h2 { margin: 0 0 14px; font-size: 1.12rem; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .form-group { display: flex; flex-direction: column; gap: 4px; }
+    .form-group.full { grid-column: 1 / -1; }
+    label { font-size: 0.8rem; color: var(--muted); }
+    select, input {
+      background: #0d1626;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 8px 10px;
+      font-size: 0.88rem;
+      width: 100%;
+    }
+    button {
+      margin-top: 14px;
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    button:hover { background: #2563eb; }
+    .result-box {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 9px;
+      background: #0d1626;
+      border: 1px solid var(--border);
+      display: none;
+    }
+    .tier-badge {
+      display: inline-block;
+      background: var(--accent2);
+      color: #06281e;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+    }
+    .prob-row { margin-top: 8px; font-size: 0.84rem; }
+    .prob-header { display: flex; justify-content: space-between; margin-bottom: 3px; }
+    .bar-bg { background: #1e293b; border-radius: 999px; height: 8px; overflow: hidden; }
+    .bar-fill { background: var(--accent); height: 100%; }
+    .error-msg { color: #f87171; font-size: 0.86rem; margin-top: 10px; }
+    .charts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 720px) { .charts-grid { grid-template-columns: 1fr; } }
+    .chart-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .chart-card h3 { margin: 0 0 10px; font-size: 0.98rem; color: var(--text); }
+    footer {
+      margin-top: 28px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.83rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Indian Startup Funding Explorer &amp; Tier Predictor</h1>
+        <div class="subtitle">HDFS + PySpark ETL &bull; Spark SQL Analytics &bull; Honest Time-Split LightGBM Classifier</div>
+      </div>
+    </header>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="kpi-label">Total Rounds</div><div class="kpi-value" id="kpiTotalRounds">-</div></div>
+      <div class="kpi"><div class="kpi-label">Disclosed Amount Rounds</div><div class="kpi-value" id="kpiDisclosed">-</div></div>
+      <div class="kpi"><div class="kpi-label">Total Disclosed Funding</div><div class="kpi-value" id="kpiTotalUsd">-</div></div>
+      <div class="kpi"><div class="kpi-label">Median Disclosed Round</div><div class="kpi-value" id="kpiMedianUsd">-</div></div>
+    </div>
+
+    <div class="main-grid">
+      <section class="card">
+        <h2>Predict Funding Tier</h2>
+        <form id="predictForm">
+          <div class="form-grid">
+            <div class="form-group full">
+              <label for="sector">Sector</label>
+              <select id="sector" name="sector"></select>
+            </div>
+            <div class="form-group">
+              <label for="city">City</label>
+              <select id="city" name="city"></select>
+            </div>
+            <div class="form-group">
+              <label for="zone">Zone</label>
+              <select id="zone" name="zone"></select>
+            </div>
+            <div class="form-group">
+              <label for="stage">Stage</label>
+              <select id="stage" name="stage"></select>
+            </div>
+            <div class="form-group">
+              <label for="stage_group">Stage Group</label>
+              <select id="stage_group" name="stage_group"></select>
+            </div>
+            <div class="form-group full">
+              <label for="lead_investor_group">Lead Investor Group</label>
+              <select id="lead_investor_group" name="lead_investor_group"></select>
+            </div>
+            <div class="form-group">
+              <label for="year">Round Year</label>
+              <input id="year" name="year" type="number" min="2015" max="2030" value="2025" />
+            </div>
+            <div class="form-group">
+              <label for="quarter">Quarter (1-4)</label>
+              <input id="quarter" name="quarter" type="number" min="1" max="4" value="2" />
+            </div>
+            <div class="form-group">
+              <label for="founded_year">Founded Year</label>
+              <input id="founded_year" name="founded_year" type="number" min="1960" max="2030" value="2020" />
+            </div>
+            <div class="form-group">
+              <label for="company_age">Company Age (yrs)</label>
+              <input id="company_age" name="company_age" type="number" min="0" max="60" value="5" />
+            </div>
+            <div class="form-group full">
+              <label for="investor_count">Investor Count</label>
+              <input id="investor_count" name="investor_count" type="number" min="0" max="100" value="3" />
+            </div>
+          </div>
+          <button type="submit">Predict Funding Tier</button>
+        </form>
+        <div id="predictError" class="error-msg"></div>
+        <div id="predictResult" class="result-box">
+          <div>Predicted Tier: <span id="predTier" class="tier-badge"></span></div>
+          <div id="probBars" style="margin-top: 10px;"></div>
+        </div>
+      </section>
+
+      <section class="charts-grid">
+        <div class="chart-card">
+          <h3>Disclosed Funding &amp; Rounds by Year (2026: Jan-Jun)</h3>
+          <canvas id="yearChart"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3>Top 10 Cities by Disclosed Funding ($B)</h3>
+          <canvas id="cityChart"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3>Top 10 Sectors by Disclosed Funding ($B)</h3>
+          <canvas id="sectorChart"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3>Disclosed Funding ($B) by Stage Group</h3>
+          <canvas id="stageChart"></canvas>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      <div id="footerModel">Loading model evaluation metrics...</div>
+      <div id="footerCredit">Dataset: Fliar Research, "Indian Startup Funding Rounds 2015-2026" (CC BY-NC 4.0)</div>
+    </footer>
+  </div>
+
+  <script>
+    let cityToZone = {};
+    let stageToGroup = {};
+
+    function populateSelect(id, options, preferred) {
+      const sel = document.getElementById(id);
+      sel.innerHTML = "";
+      options.forEach(opt => {
+        const el = document.createElement("option");
+        el.value = opt;
+        el.textContent = opt;
+        if (preferred && opt === preferred) el.selected = true;
+        sel.appendChild(el);
+      });
+    }
+
+    function fmtBillions(usd) {
+      return "$" + (usd / 1e9).toFixed(2) + "B";
+    }
+
+    async function loadMetadata() {
+      const res = await fetch("/api/metadata");
+      const meta = await res.json();
+      cityToZone = meta.city_to_zone || {};
+      stageToGroup = meta.stage_to_group || {};
+
+      populateSelect("sector", meta.dropdown_options.sector, "Fintech");
+      populateSelect("city", meta.dropdown_options.city, "Bengaluru");
+      populateSelect("zone", meta.dropdown_options.zone, cityToZone["Bengaluru"] || "South");
+      populateSelect("stage", meta.dropdown_options.stage, "Series A");
+      populateSelect("stage_group", meta.dropdown_options.stage_group, stageToGroup["Series A"] || "Growth");
+      populateSelect("lead_investor_group", meta.dropdown_options.lead_investor_group, "Other");
+
+      document.getElementById("city").addEventListener("change", (e) => {
+        const z = cityToZone[e.target.value];
+        if (z) document.getElementById("zone").value = z;
+      });
+      document.getElementById("stage").addEventListener("change", (e) => {
+        const sg = stageToGroup[e.target.value];
+        if (sg) document.getElementById("stage_group").value = sg;
+      });
+
+      const m = meta.model_info;
+      document.getElementById("footerModel").textContent =
+        `Model: ${m.chosen_model} | Untouched 2025-2026 Test (N=${m.test_rows}) Accuracy: ${(m.test_accuracy * 100).toFixed(2)}% ` +
+        `(Balanced Acc: ${(m.test_balanced_accuracy * 100).toFixed(2)}%, Macro-F1: ${m.test_macro_f1.toFixed(3)}, Majority Baseline Acc: ${(m.baseline_accuracy * 100).toFixed(2)}%)`;
+      document.getElementById("footerCredit").textContent = `Dataset: ${meta.dataset_credit}`;
+    }
+
+    async function loadDashboard() {
+      const res = await fetch("/api/dashboard-data");
+      const data = await res.json();
+
+      document.getElementById("kpiTotalRounds").textContent = data.summary.total_rounds.toLocaleString();
+      document.getElementById("kpiDisclosed").textContent = data.summary.disclosed_rounds.toLocaleString();
+      document.getElementById("kpiTotalUsd").textContent = fmtBillions(data.summary.total_funding_usd);
+      document.getElementById("kpiMedianUsd").textContent = "$" + (data.summary.median_funding_usd / 1e6).toFixed(2) + "M";
+
+      Chart.defaults.color = "#93a4bf";
+      Chart.defaults.borderColor = "#23324d";
+
+      new Chart(document.getElementById("yearChart"), {
+        type: "bar",
+        data: {
+          labels: data.by_year.map(d => d.year),
+          datasets: [
+            {
+              label: "Total Funding ($B)",
+              data: data.by_year.map(d => +(d.total_funding_usd / 1e9).toFixed(2)),
+              backgroundColor: "#3b82f6",
+              yAxisID: "y",
+            },
+            {
+              label: "Total Rounds",
+              data: data.by_year.map(d => d.total_rounds),
+              type: "line",
+              borderColor: "#10b981",
+              backgroundColor: "#10b981",
+              yAxisID: "y1",
+            },
+          ],
+        },
+        options: {
+          scales: {
+            y: { position: "left", title: { display: true, text: "$ Billions" } },
+            y1: { position: "right", grid: { drawOnChartArea: false }, title: { display: true, text: "Rounds" } },
+          },
+        },
+      });
+
+      new Chart(document.getElementById("cityChart"), {
+        type: "bar",
+        data: {
+          labels: data.by_city.map(d => d.city),
+          datasets: [{
+            label: "Funding ($B)",
+            data: data.by_city.map(d => +(d.total_funding_usd / 1e9).toFixed(2)),
+            backgroundColor: "#10b981",
+          }],
+        },
+        options: { indexAxis: "y", plugins: { legend: { display: false } } },
+      });
+
+      new Chart(document.getElementById("sectorChart"), {
+        type: "bar",
+        data: {
+          labels: data.by_sector.map(d => d.sector),
+          datasets: [{
+            label: "Funding ($B)",
+            data: data.by_sector.map(d => +(d.total_funding_usd / 1e9).toFixed(2)),
+            backgroundColor: "#8b5cf6",
+          }],
+        },
+        options: { indexAxis: "y", plugins: { legend: { display: false } } },
+      });
+
+      new Chart(document.getElementById("stageChart"), {
+        type: "doughnut",
+        data: {
+          labels: data.by_stage_group.map(d => `${d.stage_group} ($${(d.total_funding_usd / 1e9).toFixed(1)}B)`),
+          datasets: [{
+            data: data.by_stage_group.map(d => +(d.total_funding_usd / 1e9).toFixed(2)),
+            backgroundColor: ["#3b82f6", "#10b981", "#f59e0b", "#ef4444", "#64748b"],
+          }],
+        },
+      });
+    }
+
+    document.getElementById("predictForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      document.getElementById("predictError").textContent = "";
+      const formData = new FormData(e.target);
+      const payload = Object.fromEntries(formData.entries());
+
+      try {
+        const res = await fetch("/api/predict", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          document.getElementById("predictError").textContent = data.error || "Prediction failed";
+          document.getElementById("predictResult").style.display = "none";
+          return;
+        }
+        document.getElementById("predTier").textContent = data.predicted_tier;
+        const bars = document.getElementById("probBars");
+        bars.innerHTML = "";
+        Object.entries(data.probabilities).forEach(([tier, p]) => {
+          const pct = (p * 100).toFixed(1);
+          bars.innerHTML += `
+            <div class="prob-row">
+              <div class="prob-header"><span>${tier}</span><span>${pct}%</span></div>
+              <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>
+            </div>`;
+        });
+        document.getElementById("predictResult").style.display = "block";
+      } catch (err) {
+        document.getElementById("predictError").textContent = "Request failed: " + err;
+      }
+    });
+
+    loadMetadata();
+    loadDashboard();
+  </script>
+</body>
+</html>
