@@ -1,0 +1,16 @@
+city_tier,funding_tier,round_count,total_funding_usd
+International,>=100M,2,200000000
+International,10-100M,4,57800000
+International,1-10M,3,6100000
+International,<1M,1,400000
+Tier-1,>=100M,229,50164000000
+Tier-1,10-100M,1033,29754600000
+Tier-1,1-10M,1611,5937860000
+Tier-1,<1M,846,317598090
+Tier-2/3,>=100M,17,3189000000
+Tier-2/3,10-100M,72,2078100000
+Tier-2/3,1-10M,95,299570000
+Tier-2/3,<1M,94,31658100
+Unknown,10-100M,10,326800000
+Unknown,1-10M,6,24800000
+Unknown,<1M,3,514000
