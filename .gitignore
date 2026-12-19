@@ -1,8 +1,11 @@
-﻿.venv/
+.venv/
 __pycache__/
 *.pyc
 node_modules/
 .env
 *.joblib
 data/processed/
+spark-warehouse/
+metastore_db/
+derby.log
 *.pptx
