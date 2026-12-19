@@ -4,7 +4,9 @@ __pycache__/
 node_modules/
 .env
 *.joblib
+!model/model.joblib
 data/processed/
+!data/app/startups_clean.csv
 spark-warehouse/
 metastore_db/
 derby.log
